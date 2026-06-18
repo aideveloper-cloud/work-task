@@ -33,6 +33,4 @@ USER nobody
 
 EXPOSE 8000
 
-VOLUME /opt/focalboard/data
-
 CMD ["/opt/focalboard/bin/focalboard-server"]
