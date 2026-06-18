@@ -1,0 +1,45 @@
+.KgApprovalBar {
+    margin: 12px 0 4px;
+    padding: 12px 14px;
+    border: 1px solid rgba(var(--center-channel-color-rgb), 0.12);
+    border-radius: 8px;
+    background: rgba(var(--button-bg-rgb), 0.04);
+
+    .kg-appr-head {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 10px;
+
+        .kg-appr-title {
+            font-weight: 700;
+            font-size: 14px;
+        }
+        .kg-appr-current {
+            font-size: 12px;
+            color: rgba(var(--center-channel-color-rgb), 0.6);
+        }
+    }
+
+    .kg-appr-actions {
+        display: flex;
+        gap: 8px;
+    }
+
+    .kg-appr-reject {
+        display: flex;
+        gap: 8px;
+        margin-top: 10px;
+
+        .kg-appr-input {
+            flex: 1;
+            border: 1px solid rgba(var(--center-channel-color-rgb), 0.2);
+            border-radius: 6px;
+            padding: 7px 10px;
+            font-size: 13px;
+            font-family: inherit;
+            color: rgb(var(--center-channel-color-rgb));
+            background: rgb(var(--center-channel-bg-rgb));
+        }
+    }
+}

@@ -15,13 +15,14 @@ import messages_oc from '../i18n/oc.json'
 import messages_ptBr from '../i18n/pt_BR.json'
 import messages_ru from '../i18n/ru.json'
 import messages_sv from '../i18n/sv.json'
+import messages_th from '../i18n/th.json'
 import messages_tr from '../i18n/tr.json'
 import messages_zhHans from '../i18n/zh_Hans.json'
 import messages_zhHant from '../i18n/zh_Hant.json'
 
 import {UserSettings} from './userSettings'
 
-const supportedLanguages = ['ca', 'de', 'el', 'en', 'es', 'fr', 'id', 'it', 'ja', 'nl', 'oc', 'pt-br', 'ru', 'sv', 'tr', 'zh-cn', 'zh-tw']
+const supportedLanguages = ['ca', 'de', 'el', 'en', 'es', 'fr', 'id', 'it', 'ja', 'nl', 'oc', 'pt-br', 'ru', 'sv', 'th', 'tr', 'zh-cn', 'zh-tw']
 
 export function getMessages(lang: string): {[key: string]: string} {
     switch (lang) {
@@ -51,6 +52,8 @@ export function getMessages(lang: string): {[key: string]: string} {
         return messages_ru
     case 'sv':
         return messages_sv
+    case 'th':
+        return messages_th
     case 'tr':
         return messages_tr
     case 'zh-cn':
@@ -63,13 +66,9 @@ export function getMessages(lang: string): {[key: string]: string} {
 export function getCurrentLanguage(): string {
     let lang = UserSettings.language
     if (!lang) {
-        if (supportedLanguages.includes(navigator.language)) {
-            lang = navigator.language
-        } else if (supportedLanguages.includes(navigator.language.split(/[-_]/)[0])) {
-            lang = navigator.language.split(/[-_]/)[0]
-        } else {
-            lang = 'en'
-        }
+        // K-Garden default: Thai-first for internal company use.
+        // Users can still switch language; their choice is remembered.
+        lang = 'th'
     }
     return lang
 }

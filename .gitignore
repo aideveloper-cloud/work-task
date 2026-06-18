@@ -38,8 +38,12 @@ coverage
 # Compiled binary addons (http://nodejs.org/api/addons.html)
 build/Release
 
-# Environment files 
+# Environment files
 .env
+.env.*
+
+# K-Garden local scratch (manual generation, screenshots)
+/.manual/
 
 # Dependency directory
 # https://docs.npmjs.com/misc/faq#should-i-check-my-node-modules-folder-into-git

@@ -41,6 +41,7 @@ import CardDetailContentsMenu from './cardDetailContentsMenu'
 import CardDetailProperties from './cardDetailProperties'
 import useImagePaste from './imagePaste'
 import AttachmentList from './attachment'
+import KgApprovalBar from './kgApprovalBar'
 
 import './cardDetail.scss'
 
@@ -298,6 +299,9 @@ const CardDetail = (props: Props): JSX.Element|null => {
                         addAttachment={addAttachment}
                     />
                 </Fragment>}
+
+                {/* K-Garden approval action bar (visible only to the division approver) */}
+                {!limited && <KgApprovalBar board={props.board} card={card}/>}
 
                 {/* Comments */}
 

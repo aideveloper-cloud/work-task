@@ -76,6 +76,11 @@ class Constants {
 
     static readonly languages = [
         {
+            code: 'th',
+            name: 'thai',
+            displayName: 'ไทย',
+        },
+        {
             code: 'en',
             name: 'english',
             displayName: 'English',

@@ -1,6 +1,6 @@
 // Copyright (c) 2015-present Mattermost, Inc. All Rights Reserved.
 // See LICENSE.txt for license information.
-import React, {useState} from 'react'
+import React, {useEffect, useState} from 'react'
 import {FormattedMessage, useIntl} from 'react-intl'
 
 import {Archiver} from '../../archiver'
@@ -51,6 +51,24 @@ const SidebarSettingsMenu = (props: Props) => {
         UserSettings.prefillRandomIcons = !UserSettings.prefillRandomIcons
         setRandomIcons(!randomIcons)
     }
+
+    // K-Garden Google integration status (calendar sync + Gmail notifications,
+    // shown and toggled independently even though they share one connection).
+    // Each Google service connects independently. To add a future connector,
+    // add an entry here and a matching scope on the server (GoogleServices).
+    const googleConnectors = [
+        {id: 'calendar', label: '📅 Google Calendar'},
+        {id: 'gmail', label: '✉️ Gmail'},
+    ]
+    const [google, setGoogle] = useState<{[key: string]: boolean}>({})
+    useEffect(() => {
+        const refresh = () => fetch('/api/v2/google/status').then((r) => r.json()).then(setGoogle).catch(() => {})
+        refresh()
+        // Re-check when the user returns to this tab (e.g. after finishing the
+        // Google consent in the popup) so the connected check mark updates.
+        window.addEventListener('focus', refresh)
+        return () => window.removeEventListener('focus', refresh)
+    }, [])
 
     const themes = [
         {
@@ -122,6 +140,23 @@ const SidebarSettingsMenu = (props: Props) => {
                             }
                         }}
                     />
+                    <Menu.SubMenu
+                        id='kg-google'
+                        name={'เชื่อมต่อบริการ (Google)'}
+                        position='top'
+                    >
+                        {googleConnectors.map((c) => (
+                            <Menu.Text
+                                key={c.id}
+                                id={`kg-google-${c.id}`}
+                                name={google[c.id] ? `${c.label} — เชื่อมแล้ว` : `${c.label} — กดเพื่อเชื่อม`}
+                                rightIcon={google[c.id] ? <CheckIcon/> : null}
+                                onClick={() => {
+                                    window.open(`/api/v2/google/connect?service=${c.id}`, '_blank')
+                                }}
+                            />
+                        ))}
+                    </Menu.SubMenu>
                     <Menu.SubMenu
                         id='lang'
                         name={intl.formatMessage({id: 'Sidebar.set-language', defaultMessage: 'Set language'})}

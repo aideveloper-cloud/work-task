@@ -62,6 +62,7 @@ type Props = {
 const ViewHeader = (props: Props) => {
     const [showFilter, setShowFilter] = useState(false)
     const [lockFilterOnClose, setLockFilterOnClose] = useState(false)
+    const [showOptions, setShowOptions] = useState(false)
     const intl = useIntl()
     const canEditBoardProperties = useHasCurrentBoardPermissions([Permission.ManageBoardProperties])
 
@@ -148,7 +149,23 @@ const ViewHeader = (props: Props) => {
 
             <div className='octo-spacer'/>
 
+            {/* View options toggle: keeps the board clean by tucking the advanced
+                controls (properties/group/filter/sort) behind a single button. */}
+
             {!props.readonly && canEditBoardProperties &&
+            <Button
+                active={showOptions || hasFilter}
+                icon={<DropdownIcon/>}
+                rightIcon={true}
+                onClick={() => setShowOptions(!showOptions)}
+            >
+                <FormattedMessage
+                    id='ViewHeader.view-options'
+                    defaultMessage='Options'
+                />
+            </Button>}
+
+            {!props.readonly && canEditBoardProperties && showOptions &&
             <>
                 {/* Card properties */}
 

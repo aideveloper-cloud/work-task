@@ -41,14 +41,14 @@ export const defaultThemeName = 'default-theme'
 export const defaultTheme = {
     mainBg: '255, 255, 255',
     mainFg: '63, 67, 80',
-    buttonBg: '28, 88, 217',
+    buttonBg: '0, 119, 182',
     buttonFg: '255, 255, 255',
-    sidebarBg: '30, 50, 92',
+    sidebarBg: '13, 59, 89',
     sidebarFg: '255, 255, 255',
-    sidebarTextActiveBorder: '93, 137, 243',
+    sidebarTextActiveBorder: '0, 145, 209',
     sidebarWhiteLogo: 'true',
 
-    link: '93, 137, 234',
+    link: '0, 119, 182',
     linkVisited: '#551a8b',
 
     propDefault: '#fff',

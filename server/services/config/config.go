@@ -69,6 +69,12 @@ type Configuration struct {
 
 	NotifyFreqCardSeconds  int `json:"notify_freq_card_seconds" mapstructure:"notify_freq_card_seconds"`
 	NotifyFreqBoardSeconds int `json:"notify_freq_board_seconds" mapstructure:"notify_freq_board_seconds"`
+
+	// K-Garden Google Calendar integration (set via env FOCALBOARD_GOOGLECLIENTID etc.)
+	GoogleClientID     string `json:"googleClientId" mapstructure:"googleClientId"`
+	GoogleClientSecret string `json:"googleClientSecret" mapstructure:"googleClientSecret"`
+	GoogleRedirectURL  string `json:"googleRedirectUrl" mapstructure:"googleRedirectUrl"`
+	GoogleCalendarID   string `json:"googleCalendarId" mapstructure:"googleCalendarId"`
 }
 
 // ReadConfigFile read the configuration from the filesystem.
@@ -110,6 +116,10 @@ func ReadConfigFile(configFilePath string) (*Configuration, error) {
 	viper.SetDefault("TeammateNameDisplay", "username")
 	viper.SetDefault("ShowEmailAddress", false)
 	viper.SetDefault("ShowFullName", false)
+	viper.SetDefault("GoogleClientID", "")
+	viper.SetDefault("GoogleClientSecret", "")
+	viper.SetDefault("GoogleRedirectURL", "http://localhost:8000/api/v2/google/callback")
+	viper.SetDefault("GoogleCalendarID", "primary")
 
 	err := viper.ReadInConfig() // Find and read the config file
 	if err != nil {             // Handle errors reading the config file
