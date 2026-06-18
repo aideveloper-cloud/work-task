@@ -2,6 +2,8 @@ package config
 
 import (
 	"log"
+	"os"
+	"strings"
 
 	"github.com/spf13/viper"
 )
@@ -133,6 +135,14 @@ func ReadConfigFile(configFilePath string) (*Configuration, error) {
 		return nil, err
 	}
 
+	// Railway/hosted Postgres: if a connection URL is provided via env, use it.
+	// Takes precedence over the dbtype/dbconfig in the config file so the same
+	// image can run with SQLite locally and managed Postgres in the cloud.
+	if dbURL := firstNonEmptyEnv("DATABASE_URL", "FOCALBOARD_DATABASE_URL"); dbURL != "" {
+		configuration.DBType = "postgres"
+		configuration.DBConfigString = ensureSSLMode(dbURL)
+	}
+
 	log.Println("readConfigFile")
 	log.Printf("%+v", removeSecurityData(configuration))
 
@@ -142,4 +152,28 @@ func ReadConfigFile(configFilePath string) (*Configuration, error) {
 func removeSecurityData(config Configuration) Configuration {
 	clean := config
 	return clean
+}
+
+// firstNonEmptyEnv returns the value of the first set, non-empty env var.
+func firstNonEmptyEnv(keys ...string) string {
+	for _, k := range keys {
+		if v := strings.TrimSpace(os.Getenv(k)); v != "" {
+			return v
+		}
+	}
+	return ""
+}
+
+// ensureSSLMode appends sslmode=disable to a postgres URL when no sslmode is
+// set. Railway's internal (private-network) Postgres does not terminate TLS,
+// and lib/pq defaults to sslmode=require, which would otherwise fail to connect.
+func ensureSSLMode(dbURL string) string {
+	if strings.Contains(dbURL, "sslmode=") {
+		return dbURL
+	}
+	sep := "?"
+	if strings.Contains(dbURL, "?") {
+		sep = "&"
+	}
+	return dbURL + sep + "sslmode=disable"
 }
