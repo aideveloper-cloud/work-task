@@ -26,47 +26,47 @@ const supportedLanguages = ['ca', 'de', 'el', 'en', 'es', 'fr', 'id', 'it', 'ja'
 
 export function getMessages(lang: string): {[key: string]: string} {
     switch (lang) {
-    case 'ca':
-        return messages_ca
-    case 'de':
-        return messages_de
-    case 'el':
-        return messages_el
-    case 'es':
-        return messages_es
-    case 'fr':
-        return messages_fr
-    case 'id':
-        return messages_id
-    case 'it':
-        return messages_it
-    case 'ja':
-        return messages_ja
-    case 'nl':
-        return messages_nl
-    case 'oc':
-        return messages_oc
-    case 'pt-br':
-        return messages_ptBr
-    case 'ru':
-        return messages_ru
-    case 'sv':
-        return messages_sv
-    case 'th':
-        return messages_th
-    case 'tr':
-        return messages_tr
-    case 'zh-cn':
-        return messages_zhHans
-    case 'zh-tw':
-        return messages_zhHant
+        case 'ca':
+            return messages_ca
+        case 'de':
+            return messages_de
+        case 'el':
+            return messages_el
+        case 'es':
+            return messages_es
+        case 'fr':
+            return messages_fr
+        case 'id':
+            return messages_id
+        case 'it':
+            return messages_it
+        case 'ja':
+            return messages_ja
+        case 'nl':
+            return messages_nl
+        case 'oc':
+            return messages_oc
+        case 'pt-br':
+            return messages_ptBr
+        case 'ru':
+            return messages_ru
+        case 'sv':
+            return messages_sv
+        case 'th':
+            return messages_th
+        case 'tr':
+            return messages_tr
+        case 'zh-cn':
+            return messages_zhHans
+        case 'zh-tw':
+            return messages_zhHant
     }
     return messages_en
 }
 export function getCurrentLanguage(): string {
     let lang = UserSettings.language
     if (!lang) {
-        // K-Garden default: Thai-first for internal company use.
+        // K-Garden Boards default: Thai-first for internal company use.
         // Users can still switch language; their choice is remembered.
         lang = 'th'
     }

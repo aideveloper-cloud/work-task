@@ -12,7 +12,7 @@ export default function FocalboardLogoIcon(): JSX.Element {
         <img
             className='FocalboardLogoIcon Icon'
             src={kgBadge}
-            alt='K-Garden'
+            alt='K-Garden Boards'
         />
     )
 }

@@ -72,7 +72,7 @@ type Configuration struct {
 	NotifyFreqCardSeconds  int `json:"notify_freq_card_seconds" mapstructure:"notify_freq_card_seconds"`
 	NotifyFreqBoardSeconds int `json:"notify_freq_board_seconds" mapstructure:"notify_freq_board_seconds"`
 
-	// K-Garden Google Calendar integration (set via env FOCALBOARD_GOOGLECLIENTID etc.)
+	// K-Garden Boards Google Calendar integration (set via env FOCALBOARD_GOOGLECLIENTID etc.)
 	GoogleClientID     string `json:"googleClientId" mapstructure:"googleClientId"`
 	GoogleClientSecret string `json:"googleClientSecret" mapstructure:"googleClientSecret"`
 	GoogleRedirectURL  string `json:"googleRedirectUrl" mapstructure:"googleRedirectUrl"`

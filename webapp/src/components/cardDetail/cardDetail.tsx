@@ -56,7 +56,7 @@ type Props = {
     card: Card
     comments: CommentBlock[]
     attachments: AttachmentBlock[]
-    contents: Array<ContentBlock|ContentBlock[]>
+    contents: Array<ContentBlock | ContentBlock[]>
     readonly: boolean
     onClose: () => void
     onDelete: (block: Block) => void
@@ -99,7 +99,7 @@ async function addBlockNewEditor(card: Card, intl: IntlShape, title: string, fie
     return newBlock
 }
 
-const CardDetail = (props: Props): JSX.Element|null => {
+const CardDetail = (props: Props): JSX.Element | null => {
     const {card, comments, attachments, onDelete, addAttachment} = props
     const {limited} = card
     const [title, setTitle] = useState(card.title)
@@ -251,7 +251,7 @@ const CardDetail = (props: Props): JSX.Element|null => {
                             id='CardDetail.limited-body'
                             defaultMessage='Upgrade to our Professional or Enterprise plan to view archived cards, have unlimited views per boards, unlimited cards and more.'
                         />
-                        <br/>
+                        <br />
                         <a
                             className='CardDetail__limited-link'
                             role='button'
@@ -282,17 +282,17 @@ const CardDetail = (props: Props): JSX.Element|null => {
                 {/* Property list */}
 
                 {!limited &&
-                <CardDetailProperties
-                    board={props.board}
-                    card={props.card}
-                    cards={props.cards}
-                    activeView={props.activeView}
-                    views={props.views}
-                    readonly={props.readonly}
-                />}
+                    <CardDetailProperties
+                        board={props.board}
+                        card={props.card}
+                        cards={props.cards}
+                        activeView={props.activeView}
+                        views={props.views}
+                        readonly={props.readonly}
+                    />}
 
                 {attachments.length !== 0 && <Fragment>
-                    <hr/>
+                    <hr />
                     <AttachmentList
                         attachments={attachments}
                         onDelete={onDelete}
@@ -300,13 +300,13 @@ const CardDetail = (props: Props): JSX.Element|null => {
                     />
                 </Fragment>}
 
-                {/* K-Garden approval action bar (visible only to the division approver) */}
-                {!limited && <KgApprovalBar board={props.board} card={card}/>}
+                {/* K-Garden Boards approval action bar (visible only to the division approver) */}
+                {!limited && <KgApprovalBar board={props.board} card={card} />}
 
                 {/* Comments */}
 
                 {!limited && <Fragment>
-                    <hr/>
+                    <hr />
                     <CommentsList
                         comments={comments}
                         boardId={card.boardId}
@@ -323,7 +323,7 @@ const CardDetail = (props: Props): JSX.Element|null => {
                     <BlocksEditor
                         boardId={card.boardId}
                         blocks={blocks}
-                        onBlockCreated={async (block: any, afterBlock: any): Promise<BlockData|null> => {
+                        onBlockCreated={async (block: any, afterBlock: any): Promise<BlockData | null> => {
                             if (block.contentType === 'text' && block.value === '') {
                                 return null
                             }
@@ -338,7 +338,7 @@ const CardDetail = (props: Props): JSX.Element|null => {
                             }
                             return {...block, id: newBlock.id}
                         }}
-                        onBlockModified={async (block: any): Promise<BlockData<any>|null> => {
+                        onBlockModified={async (block: any): Promise<BlockData<any> | null> => {
                             const originalContentBlock = props.contents.flatMap((b) => b).find((b) => b.id === block.id)
                             if (!originalContentBlock) {
                                 return null
@@ -362,11 +362,11 @@ const CardDetail = (props: Props): JSX.Element|null => {
                             mutator.updateBlock(card.boardId, newBlock, originalContentBlock, intl.formatMessage({id: 'ContentBlock.editCardText', defaultMessage: 'edit card content'}))
                             return block
                         }}
-                        onBlockMoved={async (block: BlockData, beforeBlock: BlockData|null, afterBlock: BlockData|null): Promise<void> => {
+                        onBlockMoved={async (block: BlockData, beforeBlock: BlockData | null, afterBlock: BlockData | null): Promise<void> => {
                             if (block.id) {
                                 const idx = card.fields.contentOrder.indexOf(block.id)
                                 let sourceBlockId: string
-                                let sourceWhere: 'after'|'before'
+                                let sourceWhere: 'after' | 'before'
                                 if (idx === -1) {
                                     Utils.logError('Unable to find the block id in the order of the current block')
                                     return
@@ -395,7 +395,7 @@ const CardDetail = (props: Props): JSX.Element|null => {
                             contents={props.contents}
                             readonly={props.readonly || !canEditBoardCards}
                         />
-                        {!props.readonly && canEditBoardCards && <CardDetailContentsMenu/>}
+                        {!props.readonly && canEditBoardCards && <CardDetailContentsMenu />}
                     </CardDetailProvider>)}
             </div>}
         </>

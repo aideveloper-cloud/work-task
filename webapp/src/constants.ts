@@ -40,7 +40,9 @@ class Constants {
     static readonly versionString = '8.0.0'
     static readonly versionDisplayString = 'June 2024'
 
-    static readonly archiveHelpPage = 'https://docs.mattermost.com/boards/migrate-to-boards.html'
+    // K-Garden Boards: point help/doc links at our own app origin (UAT or prod,
+    // whichever the app is served from) instead of external Focalboard/Mattermost sites.
+    static readonly archiveHelpPage = window.location.origin
     static readonly imports = [
         {
             id: 'trello',

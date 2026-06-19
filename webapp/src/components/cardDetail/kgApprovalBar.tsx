@@ -19,14 +19,14 @@ type Props = {
     card: Card
 }
 
-// K-Garden approval action bar. Visible only to the division's designated
+// K-Garden Boards approval action bar. Visible only to the division's designated
 // approver (board.properties.kgApproverUserId). Approving / rejecting sets the
 // "การอนุมัติ" select property; the server enforces that only the approver may
 // do this and then posts a comment + emails the task owner. A reject reason is
 // added as a comment here.
-const KgApprovalBar = (props: Props): JSX.Element|null => {
+const KgApprovalBar = (props: Props): JSX.Element | null => {
     const {board, card} = props
-    const me = useAppSelector<IUser|null>(getMe)
+    const me = useAppSelector<IUser | null>(getMe)
     const [reason, setReason] = useState('')
     const [showReject, setShowReject] = useState(false)
     const [busy, setBusy] = useState(false)

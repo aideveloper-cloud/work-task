@@ -25,7 +25,7 @@ import (
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 )
 
-// K-Garden Google integrations.
+// K-Garden Boards Google integrations.
 //
 // Each Google service (Calendar sync, Gmail notifications) is connected
 // INDEPENDENTLY: connecting "calendar" requests only the calendar scope and
@@ -260,7 +260,7 @@ func (a *App) syncCardToGoogle(block *model.Block, board *model.Board) {
 	}
 	event := &calendar.Event{
 		Summary:     fmt.Sprintf("[%s] %s", board.Title, title),
-		Description: "ซิงค์จาก K-Garden",
+		Description: "ซิงค์จาก K-Garden Boards",
 		Start:       &calendar.EventDateTime{Date: date},
 		End:         &calendar.EventDateTime{Date: date},
 	}

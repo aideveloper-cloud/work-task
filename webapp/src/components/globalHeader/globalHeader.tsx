@@ -12,8 +12,6 @@ import {useAppSelector} from '../../store/hooks'
 import {getLanguage} from '../../store/language'
 import {getMessages} from '../../i18n'
 
-import {Constants} from '../../constants'
-
 import GlobalHeaderSettingsMenu from './globalHeaderSettingsMenu'
 
 import './globalHeader.scss'
@@ -24,7 +22,7 @@ type HeaderItemProps = {
 
 const HeaderItems = (props: HeaderItemProps) => {
     const language = useAppSelector<string>(getLanguage)
-    const helpUrl = 'https://www.focalboard.com/fwlink/doc-boards.html?v=' + Constants.versionString
+    const helpUrl = window.location.origin
 
     return (
         <IntlProvider

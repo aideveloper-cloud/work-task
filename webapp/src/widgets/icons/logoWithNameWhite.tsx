@@ -12,7 +12,7 @@ export default function LogoWithNameWhiteIcon(): JSX.Element {
         <img
             className='LogoWithNameWhiteIcon Icon'
             src={kgLogo}
-            alt='K-Garden'
+            alt='K-Garden Boards'
         />
     )
 }

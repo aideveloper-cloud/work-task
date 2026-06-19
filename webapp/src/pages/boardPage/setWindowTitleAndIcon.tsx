@@ -23,7 +23,7 @@ const SetWindowTitleAndIcon = (): null => {
             }
             document.title = title
         } else {
-            document.title = 'K-Garden'
+            document.title = 'K-Garden Boards'
         }
     }, [board?.title, activeView?.title])
 

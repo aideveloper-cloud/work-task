@@ -97,7 +97,7 @@ func (a *API) RegisterRoutes(r *mux.Router) {
 	// V3 routes
 	a.registerCardsRoutes(apiv2)
 
-	// K-Garden Google Calendar OAuth routes (browser redirects, outside CSRF subrouter)
+	// K-Garden Boards Google Calendar OAuth routes (browser redirects, outside CSRF subrouter)
 	a.registerGoogleRoutes(r)
 
 	// System routes are outside the /api/v2 path

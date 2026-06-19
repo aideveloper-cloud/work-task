@@ -34,7 +34,7 @@ type Props = {
 const SidebarSettingsMenu = (props: Props) => {
     const intl = useIntl()
     const dispatch = useAppDispatch()
-    const currentTeam = useAppSelector<Team|null>(getCurrentTeam)
+    const currentTeam = useAppSelector<Team | null>(getCurrentTeam)
 
     // we need this as the sidebar doesn't always need to re-render
     // on theme change. This can cause props and the actual
@@ -52,7 +52,7 @@ const SidebarSettingsMenu = (props: Props) => {
         setRandomIcons(!randomIcons)
     }
 
-    // K-Garden Google integration status (calendar sync + Gmail notifications,
+    // K-Garden Boards Google integration status (calendar sync + Gmail notifications,
     // shown and toggled independently even though they share one connection).
     // Each Google service connects independently. To add a future connector,
     // add an entry here and a matching scope on the server (GoogleServices).
@@ -62,7 +62,7 @@ const SidebarSettingsMenu = (props: Props) => {
     ]
     const [google, setGoogle] = useState<{[key: string]: boolean}>({})
     useEffect(() => {
-        const refresh = () => fetch('/api/v2/google/status').then((r) => r.json()).then(setGoogle).catch(() => {})
+        const refresh = () => fetch('/api/v2/google/status').then((r) => r.json()).then(setGoogle).catch(() => { })
         refresh()
         // Re-check when the user returns to this tab (e.g. after finishing the
         // Google consent in the popup) so the connected check mark updates.
@@ -150,7 +150,7 @@ const SidebarSettingsMenu = (props: Props) => {
                                 key={c.id}
                                 id={`kg-google-${c.id}`}
                                 name={google[c.id] ? `${c.label} — เชื่อมแล้ว` : `${c.label} — กดเพื่อเชื่อม`}
-                                rightIcon={google[c.id] ? <CheckIcon/> : null}
+                                rightIcon={google[c.id] ? <CheckIcon /> : null}
                                 onClick={() => {
                                     window.open(`/api/v2/google/connect?service=${c.id}`, '_blank')
                                 }}
@@ -169,7 +169,7 @@ const SidebarSettingsMenu = (props: Props) => {
                                     id={`${language.name}-lang`}
                                     name={language.displayName}
                                     onClick={async () => dispatch(storeLanguage(language.code))}
-                                    rightIcon={intl.locale.toLowerCase() === language.code ? <CheckIcon/> : null}
+                                    rightIcon={intl.locale.toLowerCase() === language.code ? <CheckIcon /> : null}
                                 />
                             ))
                         }
@@ -181,15 +181,15 @@ const SidebarSettingsMenu = (props: Props) => {
                     >
                         {
                             themes.map((theme) =>
-                                (
-                                    <Menu.Text
-                                        key={theme.id}
-                                        id={theme.id}
-                                        name={intl.formatMessage({id: `Sidebar.${theme.id}`, defaultMessage: theme.displayName})}
-                                        onClick={async () => updateTheme(theme.theme, theme.id)}
-                                        rightIcon={themeName === theme.id ? <CheckIcon/> : null}
-                                    />
-                                ),
+                            (
+                                <Menu.Text
+                                    key={theme.id}
+                                    id={theme.id}
+                                    name={intl.formatMessage({id: `Sidebar.${theme.id}`, defaultMessage: theme.displayName})}
+                                    onClick={async () => updateTheme(theme.theme, theme.id)}
+                                    rightIcon={themeName === theme.id ? <CheckIcon /> : null}
+                                />
+                            ),
                             )
                         }
                     </Menu.SubMenu>

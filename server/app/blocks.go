@@ -72,7 +72,7 @@ func (a *App) PatchBlockAndNotify(blockID string, blockPatch *model.BlockPatch, 
 		return nil, err
 	}
 
-	// K-Garden: only the division's designated approver may change the approval status.
+	// K-Garden Boards: only the division's designated approver may change the approval status.
 	if err = a.checkApprovalPermission(oldBlock, blockPatch, board, modifiedByID); err != nil {
 		return nil, err
 	}
@@ -99,9 +99,9 @@ func (a *App) PatchBlockAndNotify(blockID string, blockPatch *model.BlockPatch, 
 			a.notifyBlockChanged(notify.Update, block, oldBlock, modifiedByID)
 		}
 
-		// K-Garden: mirror due date to Google Calendar (no-op unless configured).
+		// K-Garden Boards: mirror due date to Google Calendar (no-op unless configured).
 		a.syncCardToGoogle(block, board)
-		// K-Garden: notify (comment + email) when approval status changes.
+		// K-Garden Boards: notify (comment + email) when approval status changes.
 		a.notifyApprovalChange(oldBlock, block, board, modifiedByID)
 		return nil
 	})
@@ -160,7 +160,7 @@ func (a *App) InsertBlockAndNotify(block *model.Block, modifiedByID string, disa
 				a.notifyBlockChanged(notify.Add, block, nil, modifiedByID)
 			}
 
-			// K-Garden: mirror due date to Google Calendar (no-op unless configured).
+			// K-Garden Boards: mirror due date to Google Calendar (no-op unless configured).
 			a.syncCardToGoogle(block, board)
 			return nil
 		})

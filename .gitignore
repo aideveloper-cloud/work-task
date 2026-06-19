@@ -42,7 +42,7 @@ build/Release
 .env
 .env.*
 
-# K-Garden local scratch (manual generation, screenshots)
+# K-Garden Boards local scratch (manual generation, screenshots)
 /.manual/
 
 # Dependency directory

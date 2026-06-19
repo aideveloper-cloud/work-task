@@ -11,7 +11,7 @@ import (
 	"github.com/mattermost/mattermost/server/public/shared/mlog"
 )
 
-// K-Garden approval workflow.
+// K-Garden Boards approval workflow.
 //
 // A division board may designate a supervisor (the "approver") who is the only
 // user allowed to change the value of that board's approval property
@@ -155,8 +155,8 @@ func (a *App) notifyApprovalChange(oldBlock, newBlock *model.Block, board *model
 	// 2) Email the task creator via Gmail (no-op if Gmail isn't connected).
 	if a.GoogleEnabled() && a.serviceConnected("gmail") {
 		if creator, err := a.GetUser(newBlock.CreatedBy); err == nil && creator != nil && creator.Email != "" {
-			subject := fmt.Sprintf("[K-Garden] งาน \"%s\" %s", title, label)
-			body := fmt.Sprintf("เรียน %s\n\nงาน \"%s\" ในบอร์ด \"%s\"\nสถานะการอนุมัติ: %s\nโดย: %s\n\n— K-Garden",
+			subject := fmt.Sprintf("[K-Garden Boards] งาน \"%s\" %s", title, label)
+			body := fmt.Sprintf("เรียน %s\n\nงาน \"%s\" ในบอร์ด \"%s\"\nสถานะการอนุมัติ: %s\nโดย: %s\n\n— K-Garden Boards",
 				creator.Username, title, board.Title, label, approverName)
 			if err := a.sendGmail(creator.Email, subject, body); err != nil {
 				a.logger.Error("kg approval: send email", mlog.Err(err))

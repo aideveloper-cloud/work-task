@@ -28,7 +28,7 @@ const SidebarUserMenu = () => {
     const dispatch = useAppDispatch()
     const history = useHistory()
     const [showRegistrationLinkDialog, setShowRegistrationLinkDialog] = useState(false)
-    const user = useAppSelector<IUser|null>(getMe)
+    const user = useAppSelector<IUser | null>(getMe)
     const intl = useIntl()
 
     return (
@@ -37,8 +37,8 @@ const SidebarUserMenu = () => {
                 <MenuWrapper>
                     <div className='logo'>
                         <div className='logo-title'>
-                            <FocalboardLogoIcon/>
-                            <span>{'K-Garden'}</span>
+                            <FocalboardLogoIcon />
+                            <span>{'K-Garden Boards'}</span>
                             <div className='versionFrame'>
                                 <div
                                     className='version'
@@ -76,18 +76,18 @@ const SidebarUserMenu = () => {
                                 }}
                             />
 
-                            <Menu.Separator/>
+                            <Menu.Separator />
                         </>}
 
                         <Menu.Text
                             id='about'
-                            name={intl.formatMessage({id: 'Sidebar.about', defaultMessage: 'About Focalboard'})}
+                            name={intl.formatMessage({id: 'Sidebar.about', defaultMessage: 'About K-Garden Boards'})}
                             onClick={async () => {
-                                window.open('https://www.focalboard.com?utm_source=webapp', '_blank')
+                                window.open(window.location.origin, '_blank')
 
                                 // TODO: Review if this is needed in the future, this is to fix the problem with linux webview links
                                 if (window.openInNewBrowser) {
-                                    window.openInNewBrowser('https://www.focalboard.com?utm_source=webapp')
+                                    window.openInNewBrowser(window.location.origin)
                                 }
                             }}
                         />

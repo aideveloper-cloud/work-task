@@ -7,10 +7,9 @@ import './topBar.scss'
 import {FormattedMessage} from 'react-intl'
 
 import HelpIcon from '../widgets/icons/help'
-import {Constants} from '../constants'
 
 const TopBar = (): JSX.Element => {
-    const focalboardFeedbackUrl = 'https://www.focalboard.com/fwlink/feedback-focalboard.html?v=' + Constants.versionString
+    const focalboardFeedbackUrl = window.location.origin
     return (
         <div
             className='TopBar'
@@ -27,7 +26,7 @@ const TopBar = (): JSX.Element => {
                 />
             </a>
             <a
-                href='https://www.focalboard.com/guide/user?utm_source=webapp'
+                href={window.location.origin}
                 target='_blank'
                 rel='noreferrer'
             >

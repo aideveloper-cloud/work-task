@@ -11,7 +11,7 @@ import (
 	"github.com/gorilla/mux"
 )
 
-// registerGoogleRoutes wires the K-Garden Google integration OAuth endpoints.
+// registerGoogleRoutes wires the K-Garden Boards Google integration OAuth endpoints.
 // Registered on the root router (not the /api/v2 CSRF subrouter) because
 // /connect and /callback are plain browser navigations (the OAuth consent
 // redirect) that don't carry the XMLHttpRequest header.
